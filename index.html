@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Food Central Valley | Farm Fresh Raw Dairy, Meats & More</title>
+  <meta name="description" content="Real Food Central Valley — your source for DESIMILK raw A2/A2 Jersey milk, regenerative pastured meats, and tallow skincare in Northern California.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2d2d2d;
+      line-height: 1.6;
+      background: #fdfbf7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+    /* ── Utility ── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-title {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #2e5a3a;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: #6b7c6e;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #2e5a3a; color: #fff; }
+    .btn-primary:hover { background: #3d7a4f; }
+    .btn-outline { border: 2px solid #2e5a3a; color: #2e5a3a; }
+    .btn-outline:hover { background: #2e5a3a; color: #fff; }
+
+    /* ── Image Placeholder ── */
+    .img-placeholder {
+      background: #e8e2d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a09882;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 8px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(253,251,247,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid #e8e2d6;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo .logo-placeholder {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 0.55rem;
+    }
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #2e5a3a;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #4a5a4e;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #2e5a3a; }
+    .nav-cta .btn { padding: 10px 22px; font-size: 0.85rem; }
+    .mobile-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .mobile-toggle span { display: block; width: 24px; height: 2px; background: #2d2d2d; margin: 5px 0; transition: 0.3s; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 160px 0 100px;
+      background: linear-gradient(135deg, #f5f0e6 0%, #e8efe9 100%);
+      text-align: center;
+    }
+    .hero h1 { font-size: 3.2rem; color: #2e5a3a; margin-bottom: 8px; }
+    .hero .tagline {
+      font-size: 1.2rem;
+      color: #5a6e5e;
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .hero-badges .badge {
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2e5a3a;
+      border: 1px solid #d4ddd6;
+    }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-image {
+      width: 100%;
+      max-width: 800px;
+      height: 360px;
+      margin: 48px auto 0;
+      border-radius: 12px;
+    }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-image { height: 400px; border-radius: 12px; }
+    .about-content h3 { font-size: 1.5rem; color: #2e5a3a; margin-bottom: 16px; }
+    .about-content p { margin-bottom: 16px; color: #4a5a4e; }
+    .about-highlights {
+      list-style: none;
+      margin-top: 20px;
+    }
+    .about-highlights li {
+      padding: 6px 0;
+      padding-left: 24px;
+      position: relative;
+      color: #4a5a4e;
+      font-size: 0.95rem;
+    }
+    .about-highlights li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: #2e5a3a;
+      font-weight: 700;
+    }
+
+    /* ── DESIMILK Feature ── */
+    .desimilk-section { background: #2e5a3a; color: #fff; }
+    .desimilk-section .section-title { color: #fff; }
+    .desimilk-section .section-subtitle { color: #b8cfbe; }
+    .desimilk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .desimilk-image { height: 380px; border-radius: 12px; background: #437a53; }
+    .desimilk-content h3 { font-size: 1.4rem; margin-bottom: 16px; }
+    .desimilk-content p { color: #d0e0d4; margin-bottom: 16px; }
+    .desimilk-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .desimilk-feature {
+      background: rgba(255,255,255,0.1);
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .desimilk-feature h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+    .desimilk-feature p { font-size: 0.82rem; color: #b0ccb6; margin: 0; }
+
+    /* ── Products ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .product-card .card-image { height: 200px; }
+    .product-card .card-body { padding: 20px; }
+    .product-card h3 { font-size: 1.15rem; color: #2e5a3a; margin-bottom: 8px; }
+    .product-card p { font-size: 0.88rem; color: #6b7c6e; }
+    .product-card .card-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: #edf5ef;
+      color: #2e5a3a;
+    }
+
+    /* ── Farm ── */
+    .farm-section { background: #f5f0e6; }
+    .farm-promises {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .farm-promise {
+      text-align: center;
+      padding: 32px 20px;
+      background: #fff;
+      border-radius: 12px;
+    }
+    .farm-promise .icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      font-size: 0.6rem;
+      background: #edf5ef;
+      color: #2e5a3a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .farm-promise h4 { color: #2e5a3a; font-size: 1rem; margin-bottom: 8px; }
+    .farm-promise p { font-size: 0.85rem; color: #6b7c6e; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid #e8e2d6;
+      padding: 20px 0;
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #2e5a3a;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+    }
+    .faq-question::after { content: "+"; font-size: 1.4rem; color: #6b7c6e; transition: transform 0.2s; }
+    .faq-item.active .faq-question::after { content: "\2212"; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: #4a5a4e;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .faq-item.active .faq-answer { max-height: 600px; padding-top: 12px; }
+
+    /* ── Farmers Markets ── */
+    .markets-section { background: #f5f0e6; }
+    .markets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .market-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .market-card .day { font-weight: 700; color: #2e5a3a; font-size: 1.05rem; margin-bottom: 4px; }
+    .market-card .time { font-size: 0.9rem; color: #6b7c6e; margin-bottom: 4px; }
+    .market-card .location { font-weight: 600; color: #4a5a4e; }
+
+    /* ── Testimonials ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .testimonial-card .stars { color: #d4a843; font-size: 1.1rem; margin-bottom: 12px; }
+    .testimonial-card p { font-size: 0.92rem; color: #4a5a4e; font-style: italic; margin-bottom: 16px; }
+    .testimonial-card .author { font-weight: 600; font-size: 0.85rem; color: #2e5a3a; }
+
+    /* ── Store Finder ── */
+    .store-finder-content { text-align: center; }
+    .store-finder-content p { max-width: 640px; margin: 0 auto 24px; color: #4a5a4e; }
+    .store-map-placeholder {
+      width: 100%;
+      height: 400px;
+      border-radius: 12px;
+      margin-top: 32px;
+    }
+    .store-tip {
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: #6b7c6e;
+      font-style: italic;
+    }
+
+    /* ── Contact ── */
+    .contact-section { background: #f5f0e6; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .contact-info h3 { font-size: 1.4rem; color: #2e5a3a; margin-bottom: 20px; }
+    .contact-detail { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+    .contact-detail .label { font-weight: 600; font-size: 0.85rem; color: #2e5a3a; min-width: 80px; }
+    .contact-detail .value { font-size: 0.92rem; color: #4a5a4e; }
+    .contact-detail .value a { color: #2e5a3a; text-decoration: underline; }
+    .contact-form { background: #fff; padding: 32px; border-radius: 12px; }
+    .contact-form h3 { font-size: 1.2rem; color: #2e5a3a; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 500; color: #4a5a4e; margin-bottom: 6px; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d4ddd6;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      background: #fdfbf7;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { outline: none; border-color: #2e5a3a; }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .contact-form .btn { width: 100%; text-align: center; border: none; }
+
+    /* ── Footer ── */
+    .footer {
+      background: #1e3a26;
+      color: #b8cfbe;
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; }
+    .footer p, .footer a { font-size: 0.88rem; color: #8fad96; }
+    .footer a:hover { color: #fff; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-brand p { margin-bottom: 12px; line-height: 1.7; }
+    .footer-bottom {
+      border-top: 1px solid #2e5a3a;
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #6b8a72;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #3d7a4f;
+      border-radius: 6px;
+      background: transparent;
+      color: #fff;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter-form input::placeholder { color: #6b8a72; }
+    .newsletter-form button {
+      padding: 10px 20px;
+      background: #3d7a4f;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .newsletter-form button:hover { background: #4a9060; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .about-grid, .desimilk-grid, .contact-grid { grid-template-columns: 1fr; }
+      .products-grid, .farm-promises, .testimonials-grid, .markets-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .mobile-toggle { display: block; }
+      .navbar.open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px; left: 0; right: 0;
+        background: rgba(253,251,247,0.98);
+        padding: 20px 24px;
+        border-bottom: 1px solid #e8e2d6;
+      }
+      .products-grid, .farm-promises, .testimonials-grid, .markets-grid { grid-template-columns: 1fr; }
+      .desimilk-features { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.9rem; }
+      .section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ NAVBAR ════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <div class="img-placeholder logo-placeholder">LOGO</div>
+        <span>Real Food Central Valley</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#desimilk">DESIMILK</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#farm">Our Farm</a></li>
+        <li><a href="#markets">Markets</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="https://realfoodcentralvalley.myshopify.com/collections/all" target="_blank" class="btn btn-primary">Shop Now</a>
+      </div>
+      <button class="mobile-toggle" onclick="document.getElementById('navbar').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero">
+    <div class="container">
+      <h1>Real Food Central Valley</h1>
+      <p class="tagline">Nutrient-dense farm fresh products delivered to your door or at your local Farmer's Market.</p>
+      <div class="hero-badges">
+        <span class="badge">A2/A2 Raw Milk</span>
+        <span class="badge">Regenerative Meats</span>
+        <span class="badge">Tallow Skincare</span>
+        <span class="badge">Local & Fresh</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="https://realfoodcentralvalley.myshopify.com/collections/all" target="_blank" class="btn btn-primary">Shop Products</a>
+        <a href="#about" class="btn btn-outline">Our Story</a>
+      </div>
+      <div class="img-placeholder hero-image">[ HERO IMAGE — Farm landscape or product spread photo ]</div>
+    </div>
+  </section>
+
+  <!-- ════════ ABOUT ════════ -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-subtitle">Real food for everyone, from every walk of life.</p>
+      <div class="about-grid">
+        <div class="img-placeholder about-image">[ PHOTO — Desiree / the family / farm scene ]</div>
+        <div class="about-content">
+          <h3>Founded on a Mission</h3>
+          <p>Real Food Central Valley began when Desiree Lopez, a passionate Nutritional Therapy Practitioner and San Joaquin County Chapter Leader of The Weston A. Price Foundation, decided the Central Valley needed better access to nutrient-dense food.</p>
+          <p>What started as a simple raw milk delivery service has grown into a partnership with Well Rooted Farms, expanding to include regenerative pastured meats and tallow skincare products.</p>
+          <p>Today, Desiree's daughters Ivy and Sarah Lopez help run Farmer's Markets. Ivy is an excellent chef who shares her best recipes, keeping the family tradition alive.</p>
+          <ul class="about-highlights">
+            <li>15+ years in the Ancestral Health movement</li>
+            <li>Certified Functional Nutritional Therapy Practitioner</li>
+            <li>Weston A. Price Foundation Chapter Leader</li>
+            <li>Serving diverse health-conscious families across California</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ DESIMILK FEATURE ════════ -->
+  <section class="section desimilk-section" id="desimilk">
+    <div class="container">
+      <h2 class="section-title">DESIMILK</h2>
+      <p class="section-subtitle">California's first affordable A2/A2 100% Jersey raw milk brand, now in stores statewide.</p>
+      <div class="desimilk-grid">
+        <div class="desimilk-content">
+          <h3>Farm Fresh Raw Dairy</h3>
+          <p>DESIMILK is the story of a passionate Real Food Activist who teamed up with local small farmers to create the first affordable raw milk brand available in California stores.</p>
+          <p>Our milk is bottled fresh and raw &mdash; no pasteurization, no homogenization. Nothing added, nothing taken away. This product is alive with enzymes and co-factors.</p>
+          <div class="desimilk-features">
+            <div class="desimilk-feature">
+              <h4>100% Jersey A2/A2</h4>
+              <p>The sweetest raw milk in California</p>
+            </div>
+            <div class="desimilk-feature">
+              <h4>No Hormones Ever</h4>
+              <p>Natural breeding only</p>
+            </div>
+            <div class="desimilk-feature">
+              <h4>No Antibiotics</h4>
+              <p>Clean, natural farming</p>
+            </div>
+            <div class="desimilk-feature">
+              <h4>CDFA Tested</h4>
+              <p>Monthly pathogen & coliform testing</p>
+            </div>
+          </div>
+        </div>
+        <div class="img-placeholder desimilk-image">[ PHOTO — DESIMILK bottle / product shot ]</div>
+      </div>
+      <div style="text-align:center; margin-top: 40px;">
+        <a href="#store-finder" class="btn" style="background:#fff; color:#2e5a3a;">Find DESIMILK in Stores</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PRODUCTS ════════ -->
+  <section class="section" id="products">
+    <div class="container">
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-subtitle">Farm-fresh dairy, regenerative pastured meats, and handcrafted tallow skincare.</p>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Raw Milk & Cream ]</div>
+          <div class="card-body">
+            <h3>Raw Milk & Cream</h3>
+            <p>DESIMILK farm fresh A2/A2 Jersey raw dairy. Bottled fresh with nothing added or taken away.</p>
+            <span class="card-tag">Raw Dairy</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Yogurt / Kefir ]</div>
+          <div class="card-body">
+            <h3>Yogurt / Lassi / Ayran / Kefir</h3>
+            <p>Easy to digest fermented A2/A2 dairy products made with care.</p>
+            <span class="card-tag">Raw Dairy</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Cheeses ]</div>
+          <div class="card-body">
+            <h3>Cheeses & More</h3>
+            <p>Handcrafted cheeses, labneh, dips, sauces, and dressings.</p>
+            <span class="card-tag">Raw Dairy</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Pastured Pork ]</div>
+          <div class="card-body">
+            <h3>Pastured Pork</h3>
+            <p>Duroc/Land Race cross hogs raised outdoors on pasture. 3x the Vitamin D, 2x the Vitamin E. Famous for our chorizo, breakfast sausage, and legendary bacon.</p>
+            <span class="card-tag">Well Rooted Farms</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Pastured Beef ]</div>
+          <div class="card-body">
+            <h3>Pastured Beef</h3>
+            <p>Grass-fed, barley-finished, dry-aged beef. Always on pasture, never on a feedlot. Incredible flavor and marbling.</p>
+            <span class="card-tag">Well Rooted Farms</span>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="img-placeholder card-image">[ PHOTO — Tallow Skincare ]</div>
+          <div class="card-body">
+            <h3>Tallow Skincare</h3>
+            <p>Balm, lip balm, deodorant, soap, and candles. Ultra-nourishing, non-toxic. Customers report healing of eczema and psoriasis.</p>
+            <span class="card-tag">Well Rooted Farms</span>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center; margin-top: 40px;">
+        <a href="https://realfoodcentralvalley.myshopify.com/collections/all" target="_blank" class="btn btn-primary">Browse Full Shop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FARM ════════ -->
+  <section class="section farm-section" id="farm">
+    <div class="container">
+      <h2 class="section-title">Our Farm</h2>
+      <p class="section-subtitle">DESIMILK partners with a raw dairy farm in San Martin, CA &mdash; the last dairy in Santa Clara County and the closest certified raw dairy to the Bay Area.</p>
+      <div class="farm-promises">
+        <div class="farm-promise">
+          <div class="icon">&#x1f33f;</div>
+          <h4>No Soy Feed</h4>
+          <p>Our livestock are never fed soy-based feeds.</p>
+        </div>
+        <div class="farm-promise">
+          <div class="icon">&#x1f489;</div>
+          <h4>No Vaccines</h4>
+          <p>We do not vaccinate any of our animals, ever.</p>
+        </div>
+        <div class="farm-promise">
+          <div class="icon">&#x1f48a;</div>
+          <h4>No Antibiotics</h4>
+          <p>Absolutely no antibiotics are ever used on our farm.</p>
+        </div>
+        <div class="farm-promise">
+          <div class="icon">&#x2696;</div>
+          <h4>No Hormones</h4>
+          <p>We never use hormones. Only natural breeding.</p>
+        </div>
+        <div class="farm-promise">
+          <div class="icon">&#x1f95b;</div>
+          <h4>Whole & Raw</h4>
+          <p>No pasteurization, homogenization, or skimming. Full-fat and alive with enzymes.</p>
+        </div>
+        <div class="farm-promise">
+          <div class="icon">&#x1f50d;</div>
+          <h4>CDFA Tested Monthly</h4>
+          <p>All products tested for pathogens and coliform counts every month.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FARMERS MARKETS ════════ -->
+  <section class="section markets-section" id="markets">
+    <div class="container">
+      <h2 class="section-title">Farmer's Markets</h2>
+      <p class="section-subtitle">Find us at these Bay Area and Central Valley markets every week.</p>
+      <div class="markets-grid">
+        <div class="market-card">
+          <div class="day">Tuesday</div>
+          <div class="time">10am &ndash; 2pm</div>
+          <div class="location">Concord</div>
+        </div>
+        <div class="market-card">
+          <div class="day">Thursday</div>
+          <div class="time">4pm &ndash; 8pm</div>
+          <div class="location">Dublin</div>
+        </div>
+        <div class="market-card">
+          <div class="day">Saturday</div>
+          <div class="time">9am &ndash; 2pm</div>
+          <div class="location">Vallejo</div>
+        </div>
+        <div class="market-card">
+          <div class="day">Saturday</div>
+          <div class="time">9am &ndash; 1pm</div>
+          <div class="location">Diablo Valley, Walnut Creek</div>
+        </div>
+        <div class="market-card">
+          <div class="day">Sunday</div>
+          <div class="time">9am &ndash; 1pm</div>
+          <div class="location">Los Gatos</div>
+        </div>
+        <div class="market-card">
+          <div class="day">Sunday</div>
+          <div class="time">9am &ndash; 2pm</div>
+          <div class="location">Irvington (Fremont)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ TESTIMONIALS ════════ -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Families across California trust us for their nutritional needs.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Best fresh milk I've ever tasted! The quality is unmatched and service is outstanding."</p>
+          <div class="author">Guy Hawkins</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The variety and quality of products are amazing! I've never been healthier, thanks to Real Food Central Valley."</p>
+          <div class="author">Happy Customer</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The freshest milk I've ever tasted! Real Food Central Valley has transformed our family's diet."</p>
+          <div class="author">Eva Franklin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FAQ ════════ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about our raw dairy and farm products.</p>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-question">What is A2/A2 milk?</button>
+          <div class="faq-answer">A2/A2 refers to the type of beta-casein protein in the milk. Our 100% Jersey herd produces only A2 beta-casein protein, which many people find easier to digest than the A1 protein found in most conventional dairy.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is raw milk safe? Do I need to boil it before consuming?</button>
+          <div class="faq-answer">Here in the State of California we have some of the most stringent safety protocols in the world for raw dairy. We feed our milk raw to our own families, including young children, straight out of the bottle. Safety is our first priority. That being said, many of our Desi (of India) customers have always boiled their milk before consuming, as is the tradition in India. As a consumer you have to make the choice that you feel is right for your family.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">How long will my raw milk last?</button>
+          <div class="faq-answer">When stored properly at 36&deg;F, your raw milk will stay fresh for its full shelf life. Ask your store's dairy department when they receive their delivery so you can get the freshest product with the longest shelf life.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do you use hormones, antibiotics, or vaccines?</button>
+          <div class="faq-answer">No. We never use hormones, antibiotics, or vaccines on any of our animals. We only practice natural breeding.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Do you test your milk for pathogens?</button>
+          <div class="faq-answer">Yes. All products are tested for pathogens and coliform counts every month by the California Department of Food and Agriculture (CDFA). Safety is our #1 priority.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">I do not live in California. Can you ship DESIMILK to me?</button>
+          <div class="faq-answer">Unfortunately, we are only able to sell within California at this time. If you are located outside of CA, we recommend checking <a href="https://www.getrawmilk.com/" target="_blank" style="color:#2e5a3a; text-decoration:underline;">GetRawMilk.com</a> or the <a href="https://www.realmilk.com/raw-milk-finder/" target="_blank" style="color:#2e5a3a; text-decoration:underline;">Real Milk Finder</a> to locate raw milk near you.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Is raw milk legal?</button>
+          <div class="faq-answer">Raw milk legality varies by state. In California, certified raw milk is legal and sold in retail stores. Check the <a href="https://www.realmilk.com/real-milk-legal-map/" target="_blank" style="color:#2e5a3a; text-decoration:underline;">Real Milk Legal Map</a> to see the laws in your state.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">What is "raw" milk?</button>
+          <div class="faq-answer">Raw milk is milk that has not been pasteurized (heated) or homogenized (mechanically processed to break up fat globules). It is milk in its natural state &mdash; alive with beneficial enzymes, probiotics, and co-factors that are destroyed during pasteurization.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ STORE FINDER ════════ -->
+  <section class="section" id="store-finder">
+    <div class="container store-finder-content">
+      <h2 class="section-title">Find DESIMILK in Stores</h2>
+      <p>DESIMILK is available in retail locations throughout California. Please contact the store near you before visiting to confirm our products are in stock.</p>
+      <p class="store-tip">Pro tip: Ask the dairy department when they get their delivery so you can get the freshest product with the longest shelf life. Store at 36&deg;F.</p>
+      <div class="img-placeholder store-map-placeholder">[ EMBED — Google Maps store locator from desimilk.com/store-finder ]</div>
+      <div style="margin-top: 24px;">
+        <a href="https://desimilk.com/store-finder/" target="_blank" class="btn btn-outline">View Full Store Map</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CONTACT ════════ -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">We'd love to hear from you. Reach out for orders, questions, or wholesale inquiries.</p>
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <h3>Contact Info</h3>
+
+          <h4 style="color:#2e5a3a; margin-bottom:12px; font-size:1.05rem;">Real Food Central Valley</h4>
+          <div class="contact-detail">
+            <span class="label">Phone</span>
+            <span class="value"><a href="tel:2092441859">(209) 244-1859</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Email</span>
+            <span class="value"><a href="mailto:realfoodcentralvalley@gmail.com">realfoodcentralvalley@gmail.com</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Address</span>
+            <span class="value">10910 S Manthey Rd, Lathrop, CA 95330</span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Hours</span>
+            <span class="value">Monday &ndash; Sunday: 7am &ndash; 7pm</span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Instagram</span>
+            <span class="value"><a href="https://www.instagram.com/realfoodcentralvalley/" target="_blank">@realfoodcentralvalley</a></span>
+          </div>
+
+          <hr style="border:none; border-top:1px solid #d4ddd6; margin: 24px 0;">
+
+          <h4 style="color:#2e5a3a; margin-bottom:12px; font-size:1.05rem;">DESIMILK</h4>
+          <div class="contact-detail">
+            <span class="label">Phone</span>
+            <span class="value"><a href="tel:+15104990004">(510) 499-0004</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Email</span>
+            <span class="value"><a href="mailto:desimilkca@gmail.com">desimilkca@gmail.com</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="label">Instagram</span>
+            <span class="value"><a href="https://www.instagram.com/desi.milk/" target="_blank">@desi.milk</a></span>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <form>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <h4>Real Food Central Valley</h4>
+          <p>Your source for the freshest raw milk and farm products in Northern California. Supporting local agriculture and promoting healthy eating since day one.</p>
+          <p style="font-size:0.8rem; margin-top:8px;">Home of <strong style="color:#fff;">DESIMILK</strong> &mdash; California's first affordable A2/A2 raw milk brand.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#desimilk">DESIMILK</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#farm">Our Farm</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Shop & Find</h4>
+          <ul class="footer-links">
+            <li><a href="https://realfoodcentralvalley.myshopify.com/collections/all" target="_blank">Online Shop</a></li>
+            <li><a href="#store-finder">Store Finder</a></li>
+            <li><a href="#markets">Farmer's Markets</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Newsletter</h4>
+          <p>Stay updated on new products, market schedules, and recipes.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email">
+            <button type="submit">Join</button>
+          </form>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Real Food Central Valley. All rights reserved.</span>
+        <span>DESIMILK &bull; Real Food Central Valley</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════ SCRIPTS ════════ -->
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.contains('active');
+        // close all
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        // toggle current
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.boxShadow =
+        window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.06)' : 'none';
+    });
+  </script>
+
+</body>
+</html>
